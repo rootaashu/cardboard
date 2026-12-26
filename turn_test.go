@@ -52,3 +52,17 @@ func TestInvalidTurnOrder(t *testing.T) {
 		t.Fatal("expected error for invalid player")
 	}
 }
+
+func TestZeroValueTurnOrder(t *testing.T) {
+	var turns TurnOrder
+
+	_, err := turns.Advance(1)
+	if err == nil {
+		t.Fatal("expected error for zero-value TurnOrder")
+	}
+
+	err = turns.Reset(0)
+	if err == nil {
+		t.Fatal("expected error when resetting zero-value TurnOrder")
+	}
+}

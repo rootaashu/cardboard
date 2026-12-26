@@ -62,7 +62,7 @@ func (t *TurnOrder) Reset(startPlayer int) error {
 	if t == nil {
 		return fmt.Errorf("turn order must not be nil")
 	}
-	
+
 	if t.playerCount < 1 {
 		return fmt.Errorf("tunr order has no player")
 	}
