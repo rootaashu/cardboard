@@ -32,6 +32,10 @@ func (t *TurnOrder) Advance(steps int) (int, error) {
 		return -1, fmt.Errorf("turn order must not be nil")
 	}
 
+	if t.playerCount < 1 {
+		return -1, fmt.Errorf("turn order has no players")
+	}
+
 	if steps < 1 {
 		return -1, fmt.Errorf("steps must be positive")
 	}
@@ -57,6 +61,10 @@ func (t *TurnOrder) Reverse() {
 func (t *TurnOrder) Reset(startPlayer int) error {
 	if t == nil {
 		return fmt.Errorf("turn order must not be nil")
+	}
+	
+	if t.playerCount < 1 {
+		return fmt.Errorf("tunr order has no player")
 	}
 
 	if startPlayer < 0 || startPlayer >= t.playerCount {
